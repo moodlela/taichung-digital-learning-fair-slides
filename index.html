@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>2023 臺中市數位學習博覽會</title>
+  
+  <!-- Reveal.js CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/theme/black.min.css">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+  
+  <!-- 自訂與過渡選單 CSS -->
+  <style>
+    /* === 全域主題 & 變數 === */
+    :root {
+      --accent:  #e8643a;   /* 橘紅 (主強調) */
+      --accent-glow: rgba(232, 100, 58, 0.4);
+      --accent2: #4fc3f7;   /* 青色 (次強調) */
+      --accent2-glow: rgba(79, 195, 247, 0.4);
+      --success: #81c784;   /* 綠色 (正面) */
+      --warn:    #ffb74d;   /* 琥珀色 (提示) */
+      --bg-dark: #0d1117;   /* 深色背景 */
+      --card-bg: rgba(22, 27, 34, 0.7);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --font-primary: 'Noto Sans TC', sans-serif;
+      --font-tech: 'Orbitron', 'Noto Sans TC', sans-serif;
+    }
+
+    /* === 簡報背景與字型設定 === */
+    .reveal {
+      font-family: var(--font-primary) !important;
+      background: radial-gradient(circle at 15% 15%, rgba(79, 195, 247, 0.08), transparent 45%), 
+                  radial-gradient(circle at 85% 85%, rgba(232, 100, 58, 0.08), transparent 45%), 
+                  var(--bg-dark) !important;
+      color: #e6edf3 !important;
+      font-size: 34px !important; /* 縮小兩個字級 (由預設的 40px 調整至 34px) */
+    }
+    
+    .reveal h1, .reveal h2, .reveal h3, .reveal h4, .reveal h5, .reveal h6 {
+      font-family: var(--font-tech) !important;
+      font-weight: 700;
+      color: #ffffff;
+      text-transform: none;
+      text-shadow: none;
+    }
+
+    /* === 簡報頁面容器 === */
+    .slide-container {
+      width: 100%;
+      max-width: 1000px;
+      margin: 0 auto;
+      text-align: left;
+      position: relative;
+    }
+    .slide-container.cover {
+      text-align: center;
+    }
+
+    /* === 光暈裝飾 === */
+    .glow-container {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+    .glow-circle {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.15;
+    }
+    .glow-circle.blue {
+      width: 300px;
+      height: 300px;
+      background: var(--accent2);
+      top: -50px;
+      left: 10%;
+    }
+    .glow-circle.orange {
+      width: 250px;
+      height: 250px;
+      background: var(--accent);
+      bottom: -50px;
+      right: 10%;
+    }
+
+    /* === 投影片標題設計 === */
+    .section-title {
+      font-size: 2.2em !important;
+      margin-bottom: 0.8em !important;
+      border-left: 6px solid var(--accent2);
+      padding-left: 20px;
+      letter-spacing: 0.05em;
+    }
+    .section-title.text-center {
+      border-left: none;
+      padding-left: 0;
+    }
+    .section-desc {
+      font-size: 0.9em;
+      color: #8b949e;
+      margin-top: -1em;
+      margin-bottom: 2em;
+    }
+
+    /* === 卡片元件設計 === */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 24px;
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(79, 195, 247, 0.3);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), 0 0 15px rgba(79, 195, 247, 0.1);
+    }
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    /* === 封面樣式 === */
+    .badge {
+      display: inline-block;
+      background: rgba(79, 195, 247, 0.1);
+      border: 1px solid rgba(79, 195, 247, 0.3);
+      color: var(--accent2);
+      padding: 6px 18px;
+      border-radius: 30px;
+      font-size: 0.5em;
+      font-family: var(--font-tech);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .glow-text {
+      font-size: 2.8em !important;
+      font-weight: 900 !important;
+      letter-spacing: 0.05em;
+      background: linear-gradient(135deg, #ffffff 30%, #a5b4fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 20px !important;
+    }
+    .subtitle {
+      font-size: 1.1em !important;
+      color: #8b949e !important;
+      font-weight: 300 !important;
+      margin-bottom: 40px !important;
+      line-height: 1.6;
+    }
+    .meta-info {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 30px;
+    }
+    .meta-item {
+      font-size: 0.6em;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 10px 20px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #c9d1d9;
+    }
+    .meta-item i {
+      color: var(--accent);
+    }
+
+    /* === 2 欄與 4 欄排版 === */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+    }
+
+    /* 概述頁面樣式 */
+    .card-icon {
+      font-size: 2.2em;
+      margin-bottom: 15px;
+    }
+    .highlight-card h3 {
+      font-size: 1.2em !important;
+      color: #ffffff !important;
+      margin-bottom: 12px !important;
+    }
+    .highlight-card p {
+      font-size: 0.65em;
+      line-height: 1.6;
+      color: #8b949e;
+      margin: 0;
+    }
+    .info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 0.65em;
+      margin-top: 10px;
+    }
+    .info-row strong {
+      color: var(--accent2);
+    }
+    .info-row-desc {
+      color: #8b949e;
+      font-size: 0.9em;
+      padding-left: 10px;
+      border-left: 2px solid rgba(255,255,255,0.1);
+    }
+
+    /* === 時間軸樣式 === */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      position: relative;
+      padding-left: 20px;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 10px;
+      bottom: 10px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent2), var(--accent));
+      opacity: 0.5;
+    }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 20px;
+      position: relative;
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -24px;
+      top: 14px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--bg-dark);
+      border: 3px solid var(--accent2);
+      transition: all 0.3s;
+    }
+    .timeline-item:hover::before {
+      background: var(--accent);
+      border-color: #ffffff;
+      box-shadow: 0 0 10px var(--accent);
+      transform: scale(1.2);
+    }
+    .time-badge {
+      font-family: var(--font-tech);
+      font-size: 0.65em;
+      background: rgba(79, 195, 247, 0.1);
+      border: 1px solid rgba(79, 195, 247, 0.2);
+      color: var(--accent2);
+      padding: 6px 12px;
+      border-radius: 6px;
+      text-align: center;
+      align-self: start;
+    }
+    .timeline-content {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 8px;
+      padding: 12px 20px;
+      transition: background 0.3s;
+    }
+    .timeline-item:hover .timeline-content {
+      background: rgba(255,255,255,0.05);
+      border-color: rgba(255,255,255,0.1);
+    }
+    .timeline-content h4 {
+      font-size: 0.85em !important;
+      margin: 0 0 6px 0 !important;
+    }
+    .timeline-content p {
+      font-size: 0.6em;
+      color: #8b949e;
+      margin: 0;
+    }
+
+    /* === 科技主題卡片 === */
+    .tech-card {
+      text-align: center;
+      padding: 20px 10px;
+    }
+    .tech-icon {
+      width: 60px;
+      height: 60px;
+      line-height: 60px;
+      border-radius: 12px;
+      margin: 0 auto 15px auto;
+      font-family: var(--font-tech);
+      font-weight: 900;
+      font-size: 0.85em;
+      color: white;
+    }
+    .tech-icon.ai { background: linear-gradient(135deg, #2563eb, #3b82f6); box-shadow: 0 0 12px rgba(59, 130, 246, 0.4); }
+    .tech-icon.vr { background: linear-gradient(135deg, #7c3aed, #8b5cf6); box-shadow: 0 0 12px rgba(139, 92, 246, 0.4); }
+    .tech-icon.ar { background: linear-gradient(135deg, #059669, #10b981); box-shadow: 0 0 12px rgba(16, 185, 129, 0.4); }
+    .tech-icon.code { background: linear-gradient(135deg, #d97706, #f59e0b); box-shadow: 0 0 12px rgba(245, 158, 11, 0.4); }
+    
+    .tech-card h3 {
+      font-size: 0.9em !important;
+      margin-bottom: 8px !important;
+    }
+    .tech-card p {
+      font-size: 0.55em;
+      color: #8b949e;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    /* === 課程卡片 (6項) === */
+    .course-card {
+      padding: 16px;
+    }
+    .course-num {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-family: var(--font-tech);
+      font-size: 1.2em;
+      font-weight: 900;
+      color: rgba(255,255,255,0.05);
+      transition: color 0.3s;
+    }
+    .course-card:hover .course-num {
+      color: rgba(79, 195, 247, 0.2);
+    }
+    .course-card h3 {
+      font-size: 0.85em !important;
+      margin-bottom: 8px !important;
+      color: #ffffff !important;
+    }
+    .course-card p {
+      font-size: 0.55em;
+      color: #8b949e;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    /* === 課程網格與小卡片 (7項) === */
+    .grid-3x3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+    }
+    .course-card-small {
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .course-tag {
+      font-family: var(--font-tech);
+      font-size: 0.45em;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+    .course-card-small h3 {
+      font-size: 0.72em !important;
+      margin: 0 !important;
+      line-height: 1.3;
+    }
+    .full-width-card {
+      grid-column: span 3;
+      background: linear-gradient(135deg, rgba(232, 100, 58, 0.1) 0%, rgba(22, 27, 34, 0.7) 100%);
+      border-color: rgba(232, 100, 58, 0.2);
+    }
+    .full-width-card:hover {
+      border-color: rgba(232, 100, 58, 0.5);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), 0 0 15px rgba(232, 100, 58, 0.15);
+    }
+
+    /* === 單位組織頁面 === */
+    .org-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 24px 15px;
+    }
+    .org-tag {
+      font-size: 0.5em;
+      padding: 4px 12px;
+      border-radius: 4px;
+      margin-bottom: 15px;
+      font-weight: 700;
+    }
+    .org-tag.guide { background: rgba(79, 195, 247, 0.15); color: var(--accent2); }
+    .org-tag.main { background: rgba(232, 100, 58, 0.15); color: var(--accent); }
+    .org-tag.host { background: rgba(129, 199, 132, 0.15); color: var(--success); }
+    
+    .org-card h3 {
+      font-size: 0.95em !important;
+      margin-bottom: 10px !important;
+    }
+    .host-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 0.6em;
+      color: #8b949e;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* === 媒體邀請金句與展望 === */
+    .highlight-quote {
+      background: rgba(255, 255, 255, 0.02);
+      border-left: 4px solid var(--accent);
+      padding: 15px 25px;
+      margin: 25px 0;
+      border-radius: 0 8px 8px 0;
+    }
+    .quote-text {
+      font-size: 1.15em !important;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 0 !important;
+      letter-spacing: 0.05em;
+      text-align: center;
+    }
+    .vision-statement {
+      font-size: 0.72em;
+      color: #c9d1d9;
+      line-height: 1.8;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .welcome-badge {
+      display: block;
+      width: fit-content;
+      margin: 0 auto;
+      background: linear-gradient(90deg, rgba(79,195,247,0.15), rgba(232,100,58,0.15));
+      border: 1px solid rgba(255,255,255,0.08);
+      color: #ffffff;
+      font-size: 0.55em;
+      padding: 8px 24px;
+      border-radius: 30px;
+      font-weight: 500;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    /* === 提示音效解鎖 Overlay === */
+    #unlock-audio-hint {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: rgba(232, 100, 58, 0.85);
+      backdrop-filter: blur(8px);
+      color: white;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      z-index: 1000;
+      pointer-events: none;
+      animation: pulse 1.8s infinite;
+      font-weight: 700;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    @keyframes pulse { 
+      0%, 100% { opacity: 1; transform: scale(1); } 
+      50% { opacity: 0.5; transform: scale(0.96); } 
+    }
+
+    /* === 翻頁效果選單 === */
+    #transition-container {
+      position: fixed !important;
+      top: 20px !important;
+      right: 20px !important;
+      z-index: 99999 !important;
+      font-family: sans-serif !important;
+      width: 230px !important;
+      transition: opacity 0.3s, transform 0.3s;
+    }
+    #transition-card {
+      background: rgba(15, 23, 42, 0.85) !important;
+      backdrop-filter: blur(12px) !important;
+      border: 1px solid rgba(255,255,255,0.08) !important;
+      border-radius: 8px !important;
+      padding: 5px !important;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5) !important;
+    }
+    .menu-title {
+      font-size: 11px !important;
+      color: #64748b !important;
+      padding: 6px 12px 3px 12px !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.05em !important;
+      text-transform: uppercase !important;
+    }
+    #transition-header {
+      background: rgba(255,255,255,0.04) !important;
+      color: white !important;
+      padding: 10px 14px !important;
+      font-size: 13px !important;
+      font-weight: 700 !important;
+      border-radius: 6px !important;
+      cursor: pointer !important;
+      display: flex !important;
+      justify-content: space-between !important;
+      align-items: center !important;
+      user-select: none !important;
+      transition: background-color 0.2s;
+    }
+    #transition-header:hover {
+      background: rgba(255,255,255,0.08) !important;
+      color: var(--accent2) !important;
+    }
+    #transition-header.open .arrow {
+      transform: rotate(180deg);
+    }
+    #transition-header .arrow {
+      font-size: 8px;
+      transition: transform 0.2s;
+    }
+    #transition-list {
+      display: none;
+      margin-top: 6px !important;
+      border-radius: 6px !important;
+      overflow-y: auto !important;
+      max-height: 280px !important;
+    }
+    .transition-item {
+      padding: 9px 14px !important;
+      font-size: 12px !important;
+      color: #cbd5e1 !important;
+      cursor: pointer !important;
+      background: transparent !important;
+      text-align: left !important;
+      user-select: none !important;
+      transition: background-color 0.2s, color 0.2s;
+      border-radius: 4px;
+    }
+    .transition-item:hover {
+      background: rgba(255,255,255,0.05) !important;
+      color: white !important;
+    }
+    .transition-item.active {
+      background: var(--accent2) !important;
+      color: #0d1117 !important;
+      font-weight: 700 !important;
+    }
+
+    /* ================================================================= */
+    /* 自訂過渡效果 CSS 規則 */
+    /* ================================================================= */
+
+    /* 1. 閃光推近 (Flash Zoom) */
+    .reveal.flash-zoom .slides section {
+      transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.8s ease, filter 0.8s ease !important;
+    }
+    .reveal.flash-zoom .slides section.past {
+      opacity: 0;
+      transform: scale(2.8) translateZ(0);
+      filter: brightness(4) blur(8px);
+    }
+    .reveal.flash-zoom .slides section.future {
+      opacity: 0;
+      transform: scale(0.15) translateZ(0);
+      filter: brightness(4) blur(8px);
+    }
+    .reveal.flash-zoom .slides section.present {
+      opacity: 1;
+      transform: scale(1) translateZ(0);
+      filter: brightness(1) blur(0);
+    }
+
+    /* 2. 傾斜浮升 (Tilt Rise) */
+    .reveal.tilt-rise .slides section {
+      transition: transform 0.85s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.85s ease !important;
+      transform-style: preserve-3d;
+    }
+    .reveal.tilt-rise .slides section.past {
+      opacity: 0;
+      transform: translateY(-80%) rotateX(30deg) rotateY(5deg) scale(0.9) translateZ(80px);
+    }
+    .reveal.tilt-rise .slides section.future {
+      opacity: 0;
+      transform: translateY(80%) rotateX(-30deg) rotateY(-5deg) scale(0.9) translateZ(80px);
+    }
+    .reveal.tilt-rise .slides section.present {
+      opacity: 1;
+      transform: translateY(0) rotateX(0) rotateY(0) scale(1) translateZ(0);
+    }
+
+    /* 3. 景深掃入 (Depth Sweep) */
+    .reveal.depth-sweep .slides section {
+      transition: transform 0.9s cubic-bezier(0.3, 0.8, 0.4, 1), opacity 0.9s ease, filter 0.9s ease !important;
+    }
+    .reveal.depth-sweep .slides section.past {
+      opacity: 0;
+      transform: scale(0.7) translateX(-100%) rotateY(15deg);
+      filter: blur(12px);
+    }
+    .reveal.depth-sweep .slides section.future {
+      opacity: 0;
+      transform: scale(0.7) translateX(100%) rotateY(-15deg);
+      filter: blur(12px);
+    }
+    .reveal.depth-sweep .slides section.present {
+      opacity: 1;
+      transform: scale(1) translateX(0) rotateY(0);
+      filter: blur(0);
+    }
+
+    /* 4. 玻璃擦拭 (Glass Wipe) */
+    .reveal.glass-wipe .slides section {
+      transition: clip-path 0.95s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.95s ease, transform 0.95s cubic-bezier(0.76, 0, 0.24, 1) !important;
+    }
+    .reveal.glass-wipe .slides section.past {
+      opacity: 0;
+      clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+      transform: translateX(-40px) scale(0.97);
+    }
+    .reveal.glass-wipe .slides section.future {
+      opacity: 0;
+      clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%);
+      transform: translateX(40px) scale(0.97);
+    }
+    .reveal.glass-wipe .slides section.present {
+      opacity: 1;
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+      transform: translateX(0) scale(1);
+    }
+
+    /* 5. 電影彈出 (Cinema Pop) */
+    .reveal.cinema-pop .slides section {
+      transition: transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.85s ease, filter 0.85s ease !important;
+    }
+    .reveal.cinema-pop .slides section.past {
+      opacity: 0;
+      transform: scale(0.35) rotate(-6deg);
+      filter: brightness(0.3) contrast(1.4);
+    }
+    .reveal.cinema-pop .slides section.future {
+      opacity: 0;
+      transform: scale(1.6) rotate(6deg);
+      filter: brightness(1.8) contrast(0.6);
+    }
+    .reveal.cinema-pop .slides section.present {
+      opacity: 1;
+      transform: scale(1) rotate(0);
+      filter: brightness(1) contrast(1);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Reveal.js Slides -->
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- Slide 1: 封面 -->
+      <section data-transition="zoom" data-background-transition="zoom">
+        <div class="slide-container cover">
+          <div class="glow-container">
+            <div class="glow-circle blue"></div>
+            <div class="glow-circle orange"></div>
+          </div>
+          <div class="badge">Digital Learning Fair 2023</div>
+          <h1 class="glow-text">2023 臺中市數位學習博覽會</h1>
+          <h3 class="subtitle">推動數位教育發展，培養學生資訊科技素養</h3>
+          <div class="meta-info">
+            <div class="meta-item">📅 2023年12月16日</div>
+            <div class="meta-item">📍 臺中市立大德國民中學</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 2: 活動概述 -->
+      <section data-transition="slide" data-background-transition="slide">
+        <div class="slide-container">
+          <h2 class="section-title">活動概述</h2>
+          <div class="grid-2">
+            <div class="card highlight-card">
+              <div class="card-icon">🎯</div>
+              <h3>宗旨目的</h3>
+              <p>深耕數位學習，推動全市智慧教育發展。我們致力於藉由多元豐富的數位課程，全方位培養學生的資訊科技素養與自主探究學習能力。</p>
+            </div>
+            <div class="card highlight-card">
+              <div class="card-icon">🏛️</div>
+              <h3>博覽會資訊</h3>
+              <div class="info-list">
+                <div class="info-row"><strong>舉辦日期：</strong>2023年12月16日</div>
+                <div class="info-row"><strong>活動會場：</strong>臺中市立大德國民中學</div>
+                <div class="info-row-desc">📍 臺中市北屯區雷中街2-23號</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 3: 活動流程 -->
+      <section data-transition="convex" data-background-transition="convex">
+        <div class="slide-container">
+          <h2 class="section-title">活動流程</h2>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="time-badge">09:00 - 09:15</div>
+              <div class="timeline-content">
+                <h4>科博導覽</h4>
+                <p>導覽介紹特色數位教育資源，揭開博覽會精彩序幕。</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="time-badge">09:15 - 09:30</div>
+              <div class="timeline-content">
+                <h4>長官及來賓致詞</h4>
+                <p>指導單位與市府代表致詞，共同展望數位教育發展願景。</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="time-badge">09:30 - 11:30</div>
+              <div class="timeline-content">
+                <h4>闖關活動</h4>
+                <p>開放特色數位實作展位與趣味關卡，提供豐富體驗。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 4: 課程主題 -->
+      <section data-transition="concave" data-background-transition="concave">
+        <div class="slide-container">
+          <h2 class="section-title">數位學習課程</h2>
+          <p class="section-desc">本次博覽會聚焦四大科技領域，融合學科與實作體驗</p>
+          <div class="grid-4">
+            <div class="card tech-card">
+              <div class="tech-icon ai">AI</div>
+              <h3>人工智慧</h3>
+              <p>生成式 AI 繪圖、語音聲控及智慧機器人互動</p>
+            </div>
+            <div class="card tech-card">
+              <div class="tech-icon vr">VR</div>
+              <h3>虛擬實境</h3>
+              <p>沉浸式模擬實驗室，跨越地理與資源限制的虛擬學習</p>
+            </div>
+            <div class="card tech-card">
+              <div class="tech-icon ar">AR</div>
+              <h3>擴增實境</h3>
+              <p>氣象即時觀測、立體寫真，讓靜態教材活起來</p>
+            </div>
+            <div class="card tech-card">
+              <div class="tech-icon code">CODE</div>
+              <h3>程式設計</h3>
+              <p>實作遊戲開發與硬體控制，鍛鍊邏輯思考能力</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 5: 闖關體驗 1-6 -->
+      <section data-transition="zoom" data-background-transition="zoom">
+        <div class="slide-container">
+          <h2 class="section-title">數位學習課程 - 闖關體驗 (I)</h2>
+          <div class="grid-3">
+            <div class="card course-card">
+              <div class="course-num">01</div>
+              <h3>AI 生圖</h3>
+              <p>用指令探索藝術與想像，體驗 AI 生成影像的魔法</p>
+            </div>
+            <div class="card course-card">
+              <div class="course-num">02</div>
+              <h3>遊戲王_GBL 數位學習</h3>
+              <p>結合遊戲化學習，藉由遊戲化平台全面引發學習動機</p>
+            </div>
+            <div class="card course-card">
+              <div class="course-num">03</div>
+              <h3>AI 機器人闖關</h3>
+              <p>操控智慧型機器人克服障礙，完成特定路徑與任務</p>
+            </div>
+            <div class="card course-card">
+              <div class="course-num">04</div>
+              <h3>Line@密室逃脫</h3>
+              <p>透過行動通訊介面進行腦力解謎，解鎖密室重重難關</p>
+            </div>
+            <div class="card course-card">
+              <div class="course-num">05</div>
+              <h3>wifiboy 遊戲闖關</h3>
+              <p>使用 WiFiBoy 微型電腦自主編程並進行遊戲關卡挑戰</p>
+            </div>
+            <div class="card course-card">
+              <div class="course-num">06</div>
+              <h3>數位學習中藥</h3>
+              <p>傳統草藥與現代數位互動技術結合，趣味辨識中草藥</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 6: 闖關體驗 7-13 -->
+      <section data-transition="fade" data-background-transition="fade">
+        <div class="slide-container">
+          <h2 class="section-title">數位學習課程 - 虛擬與實作 (II)</h2>
+          <div class="grid-3x3">
+            <div class="card course-card-small">
+              <div class="course-tag">No.07</div>
+              <h3>突破地球引力</h3>
+            </div>
+            <div class="card course-card-small">
+              <div class="course-tag">No.08</div>
+              <h3>AR 學習氣象</h3>
+            </div>
+            <div class="card course-card-small">
+              <div class="course-tag">No.09</div>
+              <h3>Phet 虛擬酸鹼實驗</h3>
+            </div>
+            <div class="card course-card-small">
+              <div class="course-tag">No.10</div>
+              <h3>「寫真館」AI AR 體驗</h3>
+            </div>
+            <div class="card course-card-small">
+              <div class="course-tag">No.11</div>
+              <h3>「實驗館」虛擬實境實驗室</h3>
+            </div>
+            <div class="card course-card-small">
+              <div class="course-tag">No.12</div>
+              <h3>遊戲館</h3>
+            </div>
+            <div class="card course-card-small full-width-card">
+              <div class="course-tag">No.13</div>
+              <h3>AI智能語音聲控燈實作館</h3>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 7: 辦理單位 -->
+      <section data-transition="glass-wipe" data-background-transition="glass-wipe">
+        <div class="slide-container">
+          <h2 class="section-title">辦理單位</h2>
+          <div class="grid-3">
+            <div class="card org-card">
+              <div class="org-tag guide">指導單位</div>
+              <h3>教育部</h3>
+            </div>
+            <div class="card org-card">
+              <div class="org-tag main">主辦單位</div>
+              <h3>臺中市政府教育局</h3>
+            </div>
+            <div class="card org-card">
+              <div class="org-tag host">承辦單位</div>
+              <ul class="host-list">
+                <li>西屯區大鵬國民小學</li>
+                <li>自然領域國中輔導小組</li>
+                <li>自然領域國小輔導小組</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 8: 媒體與展望 -->
+      <section data-transition="cinema-pop" data-background-transition="cinema-pop">
+        <div class="slide-container cover">
+          <div class="glow-container">
+            <div class="glow-circle orange" style="top:70%; left:30%;"></div>
+          </div>
+          <h2 class="section-title text-center">媒體邀請與展望</h2>
+          <div class="highlight-quote">
+            <p class="quote-text">「多元互動數位課程，科技趣味體驗」</p>
+          </div>
+          <p class="vision-statement">期待能為臺中市的所有師生，帶來一場豐富且令人難忘的數位學習饗宴。</p>
+          <div class="welcome-badge">熱烈歡迎媒體朋友與各界貴賓共襄盛舉</div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- 翻頁效果選單 -->
+  <div id="transition-container">
+    <div id="transition-card">
+      <div class="menu-title">切換翻頁效果</div>
+      <div id="transition-header">
+        <span id="transition-current">縮放翻飛 (Zoom)</span>
+        <span class="arrow">▼</span>
+      </div>
+      <div id="transition-list">
+        <div class="transition-item active" data-val="zoom">縮放翻飛 (Zoom)</div>
+        <div class="transition-item" data-val="slide">橫向滑動 (Slide)</div>
+        <div class="transition-item" data-val="fade">柔光淡入 (Fade)</div>
+        <div class="transition-item" data-val="convex">3D凸面翻頁 (Convex)</div>
+        <div class="transition-item" data-val="concave">3D凹面翻頁 (Concave)</div>
+        <div class="transition-item" data-val="flash-zoom">閃光推近 (Flash Zoom)</div>
+        <div class="transition-item" data-val="tilt-rise">傾斜浮升 (Tilt Rise)</div>
+        <div class="transition-item" data-val="depth-sweep">景深掃入 (Depth Sweep)</div>
+        <div class="transition-item" data-val="glass-wipe">玻璃擦拭 (Glass Wipe)</div>
+        <div class="transition-item" data-val="cinema-pop">電影彈出 (Cinema Pop)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 音效提示 -->
+  <div id="unlock-audio-hint">🔊 點擊任意處開啟翻頁音效</div>
+
+  <!-- Reveal.js JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.js"></script>
+  
+  <!-- 音效與邏輯控制 -->
+  <script>
+    // ==========================================
+    // 1. 初始化 Reveal.js
+    // ==========================================
+    Reveal.initialize({
+      hash: true,
+      transition: 'zoom', // 預設為縮放翻頁 (zoom)
+      transitionSpeed: 'default',
+      backgroundTransition: 'zoom',
+      center: true,
+      progress: true,
+      controls: true,
+      slideNumber: 'c/t'
+    });
+
+    // ==========================================
+    // 2. Web Audio API 音效合成器
+    // ==========================================
+    let audioCtx = null;
+    let noiseBuffer = null;
+
+    function initAudio() {
+      if (audioCtx) return;
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      
+      // 預先生成白噪音 buffer
+      const bufferSize = audioCtx.sampleRate * 1.0;
+      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        data[i] = Math.random() * 2 - 1;
+      }
+      noiseBuffer = buffer;
+    }
+
+    // 實體 page-flip.mp3 載入
+    const flipAudio = new Audio('page-flip.mp3');
+    flipAudio.preload = 'auto';
+    flipAudio.volume = 0.35; // 混合實體摩擦聲與電子音
+
+    function playMp3Sound() {
+      flipAudio.currentTime = 0;
+      flipAudio.play().catch(e => {
+        console.log('MP3 播放受自動播放政策限制或尚未與頁面互動:', e);
+      });
+    }
+
+    // 各種特效電子合成音
+    function playWhoosh(duration, startFreq, endFreq, gainVal) {
+      if (!audioCtx) return;
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = noiseBuffer;
+      
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.Q.value = 3.0;
+      filter.frequency.setValueAtTime(startFreq, audioCtx.currentTime);
+      filter.frequency.exponentialRampToValueAtTime(endFreq, audioCtx.currentTime + duration);
+      
+      const gainNode = audioCtx.createGain();
+      gainNode.gain.setValueAtTime(0, audioCtx.currentTime);
+      gainNode.gain.linearRampToValueAtTime(gainVal, audioCtx.currentTime + duration * 0.2);
+      gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      
+      noise.connect(filter);
+      filter.connect(gainNode);
+      gainNode.connect(audioCtx.destination);
+      
+      noise.start();
+      noise.stop(audioCtx.currentTime + duration);
+    }
+
+    function playChime(startTime) {
+      if (!audioCtx) return;
+      const freqs = [880, 1109, 1318];
+      freqs.forEach((f, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gainNode = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(f, startTime + idx * 0.05);
+        gainNode.gain.setValueAtTime(0, startTime);
+        gainNode.gain.linearRampToValueAtTime(0.08, startTime + idx * 0.05 + 0.02);
+        gainNode.gain.exponentialRampToValueAtTime(0.001, startTime + idx * 0.05 + 0.6);
+        
+        osc.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+        osc.start(startTime + idx * 0.05);
+        osc.stop(startTime + idx * 0.05 + 0.6);
+      });
+    }
+
+    function playThumpWhoosh(startTime, isConvex) {
+      if (!audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gainNode = audioCtx.createGain();
+      osc.type = 'sine';
+      if (isConvex) {
+        osc.frequency.setValueAtTime(150, startTime);
+        osc.frequency.exponentialRampToValueAtTime(50, startTime + 0.4);
+      } else {
+        osc.frequency.setValueAtTime(50, startTime);
+        osc.frequency.exponentialRampToValueAtTime(150, startTime + 0.4);
+      }
+      gainNode.gain.setValueAtTime(0.15, startTime);
+      gainNode.gain.exponentialRampToValueAtTime(0.001, startTime + 0.4);
+      osc.connect(gainNode);
+      gainNode.connect(audioCtx.destination);
+      osc.start(startTime);
+      osc.stop(startTime + 0.4);
+      
+      if (isConvex) {
+        playWhoosh(0.4, 400, 120, 0.08);
+      } else {
+        playWhoosh(0.4, 120, 480, 0.08);
+      }
+    }
+
+    function playFlash(startTime) {
+      if (!audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gainNode = audioCtx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(1500, startTime);
+      osc.frequency.exponentialRampToValueAtTime(300, startTime + 0.35);
+      gainNode.gain.setValueAtTime(0.08, startTime);
+      gainNode.gain.exponentialRampToValueAtTime(0.001, startTime + 0.35);
+      
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = noiseBuffer;
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'highpass';
+      filter.frequency.setValueAtTime(1200, startTime);
+      const noiseGain = audioCtx.createGain();
+      noiseGain.gain.setValueAtTime(0.15, startTime);
+      noiseGain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.15);
+      
+      noise.connect(filter);
+      filter.connect(noiseGain);
+      noiseGain.connect(audioCtx.destination);
+      
+      osc.connect(gainNode);
+      gainNode.connect(audioCtx.destination);
+      
+      osc.start(startTime);
+      osc.stop(startTime + 0.35);
+      noise.start(startTime);
+      noise.stop(startTime + 0.15);
+    }
+
+    function playPitchSweep(startF, endF, duration, type='sine') {
+      if (!audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gainNode = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(startF, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(endF, audioCtx.currentTime + duration);
+      gainNode.gain.setValueAtTime(0, audioCtx.currentTime);
+      gainNode.gain.linearRampToValueAtTime(0.12, audioCtx.currentTime + duration * 0.15);
+      gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      
+      osc.connect(gainNode);
+      gainNode.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    }
+
+    function playGlassWipe(startTime) {
+      if (!audioCtx) return;
+      const osc1 = audioCtx.createOscillator();
+      const osc2 = audioCtx.createOscillator();
+      const gainNode = audioCtx.createGain();
+      
+      osc1.type = 'sine';
+      osc1.frequency.setValueAtTime(1800, startTime);
+      osc1.frequency.linearRampToValueAtTime(2200, startTime + 0.45);
+      
+      osc2.type = 'sine';
+      osc2.frequency.setValueAtTime(2500, startTime);
+      osc2.frequency.linearRampToValueAtTime(3000, startTime + 0.45);
+      
+      gainNode.gain.setValueAtTime(0, startTime);
+      gainNode.gain.linearRampToValueAtTime(0.04, startTime + 0.08);
+      gainNode.gain.exponentialRampToValueAtTime(0.001, startTime + 0.45);
+      
+      osc1.connect(gainNode);
+      osc2.connect(gainNode);
+      gainNode.connect(audioCtx.destination);
+      
+      osc1.start(startTime);
+      osc2.start(startTime);
+      osc1.stop(startTime + 0.45);
+      osc2.stop(startTime + 0.45);
+      
+      playWhoosh(0.35, 1200, 2800, 0.04);
+    }
+
+    // 根據切換的特效播放對應混音
+    function playTransitionSound(type) {
+      initAudio();
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      
+      // 播放 MP3 實體翻頁聲
+      playMp3Sound();
+      
+      const now = audioCtx.currentTime;
+      switch (type) {
+        case 'zoom':
+          playWhoosh(0.35, 350, 750, 0.12);
+          break;
+        case 'slide':
+          playWhoosh(0.45, 180, 420, 0.15);
+          break;
+        case 'fade':
+          playChime(now);
+          break;
+        case 'convex':
+          playThumpWhoosh(now, true);
+          break;
+        case 'concave':
+          playThumpWhoosh(now, false);
+          break;
+        case 'flash-zoom':
+          playFlash(now);
+          break;
+        case 'tilt-rise':
+          playPitchSweep(200, 750, 0.4);
+          break;
+        case 'depth-sweep':
+          playPitchSweep(180, 75, 0.5, 'triangle');
+          break;
+        case 'glass-wipe':
+          playGlassWipe(now);
+          break;
+        case 'cinema-pop':
+          playPop(now);
+          break;
+      }
+    }
+
+    // 點擊事件解鎖 AudioContext
+    document.addEventListener('click', () => {
+      initAudio();
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      const hint = document.getElementById('unlock-audio-hint');
+      if (hint) {
+        hint.style.display = 'none';
+      }
+    }, { once: true });
+
+    // ==========================================
+    // 3. 翻頁效果選單與過渡控制
+    // ==========================================
+    const transContainer = document.getElementById('transition-container');
+    const transHeader = document.getElementById('transition-header');
+    const transList = document.getElementById('transition-list');
+    const transCurrent = document.getElementById('transition-current');
+    const transItems = document.querySelectorAll('.transition-item');
+
+    let currentTransition = 'zoom'; // 預設
+
+    function updateMenuVisibility() {
+      const indices = Reveal.getIndices();
+      // 僅在第一張投影片（封面）顯示下拉選單
+      if (indices.h === 0 && indices.v === 0) {
+        transContainer.style.display = 'block';
+        requestAnimationFrame(() => {
+          transContainer.style.opacity = '1';
+          transContainer.style.transform = 'translateY(0)';
+        });
+      } else {
+        transContainer.style.opacity = '0';
+        transContainer.style.transform = 'translateY(-10px)';
+        setTimeout(() => {
+          const currentIndices = Reveal.getIndices();
+          if (currentIndices.h !== 0 || currentIndices.v !== 0) {
+            transContainer.style.display = 'none';
+          }
+        }, 300);
+      }
+    }
+
+    // 當切換頁面時
+    Reveal.on('slidechanged', (event) => {
+      updateMenuVisibility();
+      
+      // 動態更新當前頁的 transition 類型
+      const currentSlide = event.currentSlide;
+      const customTrans = currentSlide.getAttribute('data-transition');
+      if (customTrans) {
+        currentTransition = customTrans;
+        // 同步選單顯示
+        const activeItem = document.querySelector(`.transition-item[data-val="${customTrans}"]`);
+        if (activeItem) {
+          transCurrent.textContent = activeItem.textContent;
+          transItems.forEach(i => i.classList.remove('active'));
+          activeItem.classList.add('active');
+          
+          // 套用 CSS class 變更
+          const revealEl = document.querySelector('.reveal');
+          const customClasses = ['zoom', 'slide', 'fade', 'convex', 'concave', 'flash-zoom', 'tilt-rise', 'depth-sweep', 'glass-wipe', 'cinema-pop'];
+          customClasses.forEach(c => revealEl.classList.remove(c));
+          revealEl.classList.add(customTrans);
+          
+          Reveal.configure({ 
+            transition: customTrans,
+            backgroundTransition: customTrans
+          });
+        }
+      }
+      
+      playTransitionSound(currentTransition);
+    });
+    
+    Reveal.on('ready', () => {
+      updateMenuVisibility();
+    });
+
+    // 選單打開與關閉
+    transHeader.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = transList.style.display === 'block';
+      transList.style.display = isOpen ? 'none' : 'block';
+      transHeader.classList.toggle('open', !isOpen);
+    });
+
+    document.addEventListener('click', () => {
+      transList.style.display = 'none';
+      transHeader.classList.remove('open');
+    });
+
+    // 切換特效
+    transItems.forEach(item => {
+      item.addEventListener('click', function(e) {
+        e.stopPropagation();
+        const val = this.getAttribute('data-val');
+        const text = this.textContent;
+
+        transCurrent.textContent = text;
+        transItems.forEach(i => i.classList.remove('active'));
+        this.classList.add('active');
+
+        const revealEl = document.querySelector('.reveal');
+        const customClasses = ['zoom', 'slide', 'fade', 'convex', 'concave', 'flash-zoom', 'tilt-rise', 'depth-sweep', 'glass-wipe', 'cinema-pop'];
+        customClasses.forEach(c => revealEl.classList.remove(c));
+        revealEl.classList.add(val);
+
+        currentTransition = val;
+
+        // 移除所有投影片的個別 data-transition 屬性，使使用者選定的特效全局生效
+        document.querySelectorAll('.slides section').forEach(sec => {
+          sec.removeAttribute('data-transition');
+          sec.removeAttribute('data-background-transition');
+        });
+
+        Reveal.configure({ 
+          transition: val,
+          backgroundTransition: val
+        });
+
+        playTransitionSound(val);
+
+        transList.style.display = 'none';
+        transHeader.classList.remove('open');
+      });
+    });
+
+    // 阻斷冒泡，避免點選選單觸發 Reveal.js 的換頁行為
+    transContainer.addEventListener('click', e => e.stopPropagation());
+    transContainer.addEventListener('mousedown', e => e.stopPropagation());
+    transContainer.addEventListener('touchstart', e => e.stopPropagation());
+  </script>
+</body>
+</html>
